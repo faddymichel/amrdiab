@@ -1,0 +1,23 @@
+sr = 48000
+ksmps = 64
+nchnls = 2
+0dbfs = 1
+
+giKey init 0
+
+alwayson "output"
+
+instr output
+
+aLeft chnget "left"
+aRight chnget "right"
+
+aLeft clip aLeft, 1, 0dbfs
+aRight clip aRight, 1, 0dbfs
+
+outs aLeft, aRight
+
+chnclear "left"
+chnclear "right"
+
+endin

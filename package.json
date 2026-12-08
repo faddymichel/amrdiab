@@ -1,0 +1,30 @@
+{
+  "name": "@faddymichel/keyboardist",
+  "version": "1.0.0",
+  "description": "Faddy Michel - Keyboardist (Amr Diab)",
+  "keywords": [
+    "faddymichel",
+    "keyboardist",
+    "amrdiab",
+    "music"
+  ],
+  "homepage": "https://github.com/faddymichel/keyboardist#readme",
+  "bugs": {
+    "url": "https://github.com/faddymichel/amrdiab/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faddymichel/amrdiab.git"
+  },
+  "license": "Unlicense",
+  "author": "Faddy Michel <faddymichel@gmail.com>",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "keyboardist": "./server.js",
+    "amrdiab": "./server.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

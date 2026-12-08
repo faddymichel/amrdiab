@@ -1,0 +1,77 @@
+instr lead
+
+iKey init giKey + p4
+iVelocity init p5
+
+midinoteonkey iKey, iVelocity
+
+iOctave init 2^8
+
+iFrequency init iOctave * 2^( iKey / 8 )
+iAmplitude init ( iVelocity / 127 ) * sqrt ( 2^3 / iFrequency )
+
+schedule "lead_synthesizer", 0, p3, "lead_left", iAmplitude, iFrequency
+schedule "lead_synthesizer", 0, p3, "lead_right", iAmplitude, iFrequency
+
+endin
+
+instr lead_synthesizer
+
+iLength init p3
+SChannel strget p4
+
+print iLength
+prints "%s channel\n", SChannel
+
+iAmplitude init p5
+iFrequency init p6
+
+print iAmplitude
+print iFrequency
+
+iAttack init iLength * 2^-abs( 8 )
+iAttackType init 0
+iDecay init iLength - iAttack
+iDecayType init 8
+
+anAmplitude transeg 0, iAttack, iAttackType, iAmplitude, iDecay, iDecayType, 0
+
+iModulation init iFrequency * 2^1.25
+iModulationSustain init iFrequency * 2^.5
+
+aFrequencyModulation transeg 0, iAttack, iAttackType, iModulation, iDecay, iDecayType, iModulationSustain
+
+iModulationMovement init 12/8
+
+aFrequencyModulationMovement rspline 2^-iModulationMovement, 2^iModulationMovement, iAttack / iLength, iDecay / iLength
+
+aFrequencyModulation *= aFrequencyModulationMovement
+
+aFrequency poscil3 aFrequencyModulation, iFrequency * 2^0
+
+aNote poscil3 anAmplitude, iFrequency + aFrequency
+
+chnmix aNote, SChannel
+
+endin
+
+alwayson "lead_mixer", 64
+
+instr lead_mixer
+
+aLeft chnget "lead_left"
+aRight chnget "lead_right"
+
+aLeft clip aLeft, 1, 0dbfs
+aRight clip aRight, 1, 0dbfs
+
+aLeft *= p4 / 127
+aRight *= p4 / 127
+
+chnmix aLeft, "left"
+chnmix aRight, "right"
+
+chnclear "lead_left"
+chnclear "lead_right"
+
+endin
